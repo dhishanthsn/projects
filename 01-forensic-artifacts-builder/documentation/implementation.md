@@ -29,12 +29,13 @@ The files preserve the behavior and notable inconsistencies visible in those lis
 
 1. **Output filename mismatch:** `fetch_logs()` writes `clogs.json`, while the statistics expressions read `call_logs.json`. The listing does not reconcile these names.
 2. **Retrieval function invocation:** the shown `main()` calls the menu and statistics function, but does not visibly call `fetch_logs()` before querying the JSON file.
-3. **Menu scope:** the menu contains `phone number`, `range`, and `sigletons`, but the shown implementation only defines the phone-number statistics path. The other menu actions are not implemented in the supplied listing.
-4. **Missing input validation:** the listing does not show robust validation for phone-number input, command availability, Termux API permissions, or malformed JSON.
-5. **Command execution:** the main script uses `eval` to execute command strings from an internal array. This deserves review before reuse; avoid adding untrusted input to command strings.
-6. **Directory handling:** the main script creates a fixed `f_dump` directory after the earlier existence check. The report describes timestamp-based folder naming elsewhere, but that behavior is not present in the shown appendix listing.
-7. **Error handling:** the report's system description explicitly acknowledges limited validation and error checking for Termux API outputs and dependencies.
-8. **Unrepresented modules:** ADB installation/execution, ZIP compression, SSH daemon checks, and SCP transfer are described in the report, but are not fully represented in the two source listings transcribed here.
+3. **Phone-number argument handling:** `main()` calls `print_phone_number_stat num`, but the function does not assign its first positional argument to the `num` variable. The shown code therefore does not reliably pass the entered phone number into the jq filters.
+4. **Menu scope:** the menu contains `phone number`, `range`, and `sigletons`, but the shown implementation only defines the phone-number statistics path. The other menu actions are not implemented in the supplied listing.
+5. **Missing input validation:** the listing does not show robust validation for phone-number input, command availability, Termux API permissions, or malformed JSON.
+6. **Command execution:** the main script uses `eval` to execute command strings from an internal array. This deserves review before reuse; avoid adding untrusted input to command strings.
+7. **Directory handling:** the main script creates a fixed `f_dump` directory after the earlier existence check. The report describes timestamp-based folder naming elsewhere, but that behavior is not present in the shown appendix listing.
+8. **Error handling:** the report's system description explicitly acknowledges limited validation and error checking for Termux API outputs and dependencies.
+9. **Unrepresented modules:** ADB installation/execution, ZIP compression, SSH daemon checks, and SCP transfer are described in the report, but are not fully represented in the two source listings transcribed here.
 
 ## Recommended next engineering steps
 
